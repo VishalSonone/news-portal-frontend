@@ -5,6 +5,7 @@ import Footer from '../components/Footer';
 import { fetchArticleById, fetchCommentsByArticle, createComment, createLike, deleteLike, saveArticle, unsaveArticle, fetchSavedArticles, deleteComment, summarizeArticle } from '../services/api';
 import { formatDate } from '../utils/formatDate';
 import { useAuth } from '../context/authContext';
+import ChatBotWidget from '../components/ChatBotWidget';
 
 const ArticleDetail = () => {
     const { id } = useParams();
@@ -403,6 +404,7 @@ const ArticleDetail = () => {
                     </div>
                 </div>
             )}
+            <ChatBotWidget />
         </div>
     );
 };

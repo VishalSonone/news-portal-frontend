@@ -6,6 +6,7 @@ import ArticleCard from '../components/ArticleCard';
 import Pagination from '../components/Pagination';
 import { fetchArticles, fetchArticlesByCategory, searchArticles, getArticles } from '../services/api';
 import { useAuth } from '../context/authContext';
+import ChatBotWidget from '../components/ChatBotWidget';
 
 const Home = () => {
     const [articles, setArticles] = useState([]);
@@ -105,6 +106,7 @@ const Home = () => {
             </div>
 
             <Footer />
+            <ChatBotWidget />
         </div>
     );
 };

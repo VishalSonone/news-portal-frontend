@@ -479,5 +479,24 @@ export const summarizeArticle = async (articleId, token) => {
     // The backend returns: return summarize_news(article.content)
     // summarize_news returns a string.
     // So the response body is just the string.
-    return response.json(); 
+    return response.json();
+};
+
+// Chat
+export const sendChat = async (data) => {
+    // data = { question, mode, article_id }
+    const response = await fetch(`${API_BASE_URL}/chat`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data),
+    });
+
+    if (!response.ok) {
+        // We'll let the component handle specific 400/500 UI, 
+        // but here we throw to trigger catch block
+        throw new Error('Chat API failed');
+    }
+    return response.json();
 };
